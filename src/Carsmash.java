@@ -39,7 +39,7 @@ public class Carsmash implements Runnable, KeyListener {
         ComputorTruck = new ComputorTruck(40, 20, 12, 12, 120, 90);
         ComputorTruck.name = "Computors's Big Truck";
         ComputorTruck.aliveImage = Toolkit.getDefaultToolkit().getImage("ComputorTruck.png");
-
+//
 
 
     }
