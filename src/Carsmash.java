@@ -27,8 +27,8 @@ public class Carsmash implements Runnable, KeyListener {
         setUpGraphics();
 
         //variable and objects
-        // sets posiition, size, and speed of objects//
-        // sets backround//
+        // sets position, size, and speed of objects//
+        // sets Background//
         UserTruck = new UserTruck(500, 350, 2.4, 2, 90, 120);
         UserTruck.name = "Solomon's Truck";
         InitialBackround = Toolkit.getDefaultToolkit().getImage("InitialBackround.png");
