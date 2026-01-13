@@ -29,14 +29,14 @@ public class Carsmash implements Runnable, KeyListener {
         //variable and objects
         // sets posiition, size, and speed of objects//
         // sets backround//
-        UserTruck = new UserTruck(500, 350, 1.8, 1.8, 90, 120);
+        UserTruck = new UserTruck(500, 350, 2.4, 2, 90, 120);
         UserTruck.name = "Solomon's Truck";
         InitialBackround = Toolkit.getDefaultToolkit().getImage("InitialBackround.png");
         Realbackground = Toolkit.getDefaultToolkit().getImage("RealBackround.jpg");
         UserTruck.aliveImage = Toolkit.getDefaultToolkit().getImage("AliveUserTruck.png");
         UserTruck.deadImage = Toolkit.getDefaultToolkit().getImage("DeadUserTruck.png");
 
-        ComputorTruck = new ComputorTruck(40, 20, 1.4, 1.4, 120, 90);
+        ComputorTruck = new ComputorTruck(40, 20, 12, 12, 120, 90);
         ComputorTruck.name = "Computors's Big Truck";
         ComputorTruck.aliveImage = Toolkit.getDefaultToolkit().getImage("ComputorTruck.png");
 
@@ -57,7 +57,13 @@ public class Carsmash implements Runnable, KeyListener {
         if (UserTruck.hitbox.intersects(ComputorTruck.hitbox)) {
             ComputorTruck.dx = -ComputorTruck.dx;
             ComputorTruck.dy = -ComputorTruck.dy;
-            //DA: Make it so the computer doesn't stay on top and take multiple lives at the same time
+            ComputorTruck.move();
+            ComputorTruck.move();
+            ComputorTruck.move();
+            ComputorTruck.move();
+            ComputorTruck.move();
+
+
 
             if(UserTruck.isAlive) {
                 UserTruck.lives = UserTruck.lives - 1;
@@ -115,19 +121,21 @@ public class Carsmash implements Runnable, KeyListener {
         g.setColor(Color.red);
         g.fillRect(20,20,UserTruck.lives*20,20);
 
-       // if(UserTruck.isAlive=false){
-     //       g.setColor(Color.BLACK);
-      //      g.setFont(new Font("Times New Roman",WIDTH/8,HEIGHT/8));
-     //       g.drawString("You Lose",WIDTH/2-150,HEIGHT/2);
+        if (UserTruck.lives==0){
+            Font largeFont = new Font("SansSerif", Font.BOLD, 200);
+            g.setFont(largeFont);
+             g.drawString("You Lose",15,350);
 
 
-      //  }
+
+        }
+
         // Keep the code below at the end of render()
         g.dispose();
         bufferStrategy.show();
     }
 
-    //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+        //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 //vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv DON'T CHANGE! vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
     //Declare the variables needed for the graphics
     public JFrame frame;
@@ -158,7 +166,7 @@ public class Carsmash implements Runnable, KeyListener {
 
     //Pauses or sleeps the computer for the amount specified in milliseconds
     public void pause(int time) {
-        System.out.println(duration+=time);
+        duration+=time;
         try {
             Thread.sleep(time);
         } catch (InterruptedException e) {
